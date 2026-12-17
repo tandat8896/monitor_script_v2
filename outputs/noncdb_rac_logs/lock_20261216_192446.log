@@ -1,0 +1,87 @@
+
+SYSTIMESTAMP                                                                INSTANCE_NAME    HOST_NAME                                                        IS_
+--------------------------------------------------------------------------- ---------------- ---------------------------------------------------------------- ---
+16-DEC-26 07.24.57.774747 PM +07:00                                         NCDB182          rac18n2.rac18.local                                              NO
+
+Elapsed: 00:00:00.02
+[1] SESSIONS
+
+INST_ID        SID    SERIAL#         BI         BS        FBI        FBS USERNAME       STATUS   LAST_CALL_ET LOGON_T        SQL_STAR OSUSER     PROCESS    MACHINE            PROGRAM                MODULE               ACTION           CLIENT_IDENTIFIE       WSEC EVENT                          SQL_ID        PREV_SQL_ID          RWO
+------- ---------- ---------- ---------- ---------- ---------- ---------- -------------- -------- ------------ -------------- -------- ---------- ---------- ------------------ ---------------------- -------------------- ---------------- ---------------- ---------- ------------------------------ ------------- ------------- ----------
+LOCKED_OBJ                       LOCKED_ROWID
+-------------------------------- ------------------
+      1         47      27669          1        288          1        288 APP_DEMO       ACTIVE             31 12-16 19:24:16 19:24:20 oracle     14275      rac18n1.rac18.loca oracle@rac18n1.rac18.l DBMS_SCHEDULER       JOB_10M_RPT_10M                           25 enq: TX - row lock contention  ac9q4b73zm2vk b9c6ffh8tc71f      73964
+APP_DEMO.ACCOUNTS                AAASESAAHAAAACDAHQ
+
+      1        288      14768                                             APP_DEMO       ACTIVE             31 12-16 19:24:16 19:24:18 oracle     14306      rac18n1.rac18.loca oracle@rac18n1.rac18.l CATOS_ORDER_API      PAY_ACCOUNT      CUST_465                 28 PL/SQL lock timer              gfdzmzbmgf0y9 0mr7azgm9psws         -1
+
+
+
+Elapsed: 00:00:01.24
+[2] LOCKS
+
+INST_ID        SID      BLOCK TY        ID1        ID2      LMODE    REQUEST      CTIME
+------- ---------- ---------- -- ---------- ---------- ---------- ---------- ----------
+      1         47          0 TX     327704        937          0          6         27
+      1        288          1 TX     327704        937          6          0         29
+
+Elapsed: 00:00:00.23
+[3] LOCKED OBJECTS
+
+INST_ID        SID ORACLE_USERNAM LOCKED_MODE  OBJECT_ID LOCKED_OBJ
+------- ---------- -------------- ----------- ---------- --------------------------------
+      1         47 APP_DEMO                 3      73964 APP_DEMO.ACCOUNTS
+      1        288 APP_DEMO                 3      73964 APP_DEMO.ACCOUNTS
+
+Elapsed: 00:00:00.03
+[4] TRANSACTIONS (LOCK + LONG_TX >= 2 MIN)
+
+INST_ID        SID USERNAME       STATUS   LAST_CALL_ET     TX_MIN START_TIME            USED_UBLK  USED_UREC TX_FLAG  MACHINE            MODULE               SQL_ID        PREV_SQL_ID
+------- ---------- -------------- -------- ------------ ---------- -------------------- ---------- ---------- -------- ------------------ -------------------- ------------- -------------
+      1        288 APP_DEMO       ACTIVE             32         .7 12/16/26 19:24:18             1          1 LOCK     rac18n1.rac18.loca CATOS_ORDER_API      gfdzmzbmgf0y9 0mr7azgm9psws
+
+Elapsed: 00:00:00.02
+[5] BLOCKER OPEN CURSORS (TOP 30 PER BLOCKER, PER-BLOCKER OBJECT-MATCH + DML + RECENCY)
+
+INST_ID        SID SQL_ID        CURSOR_TYPE              CMD_TYPE OBJ LAST_ACTIVE    SQL_TEXT
+------- ---------- ------------- ---------------------- ---------- --- -------------- ------------------------------------------------------------------------------------------------------------------------
+      1        288 4b9dktbmcvg1p PL/SQL CURSOR CACHED            6 Y   12-16 19:24:18 UPDATE /*+ NO_PARALLEL */ APP_DEMO.ACCOUNTS SET BALANCE = BALANCE + 1 WHERE ACCT_ID = :B1
+      1        288 1gfaj4z5hn1kf SESSION CURSOR CACHED           7 N   12-16 19:24:18 delete from dependency$ where d_obj#=:1
+      1        288 20vv6ttajyjzq SESSION CURSOR CACHED           7 N   12-16 19:24:18 delete from access$ where d_obj#=:1
+      1        288 b9c6ffh8tc71f SESSION CURSOR CACHED          47 N   12-16 19:24:18 BEGIN dbms_output.enable(NULL); END;
+      1        288 g4gp07gt2z920 SESSION CURSOR CACHED           6 N   12-16 19:24:18 update sys.scheduler$_job set  last_start_date = :1, running_instance = :2, running_slave = :3, job_status = :4 where  o
+                                                                                      bj# = :5
+
+      1        288 0mr7azgm9psws PL/SQL CURSOR CACHED            3 N   12-16 19:24:18 SELECT COUNT(*) FROM DUAL
+      1        288 9s5cdq3h4nfbj SESSION CURSOR CACHED           3 N   12-16 19:24:18 select dummy from dual where  user = 'SYS' or user = 'SYSTEM'
+
+7 rows selected.
+
+Elapsed: 00:00:00.47
+[6] SQL TEXT (WAITERS + BLOCKERS + LONG_TX)
+
+INST_ID        SID SQL_ID          CMD_TYPE SQL_TEXT
+------- ---------- ------------- ---------- ------------------------------------------------------------------------------------------------------------------------
+      1        288 0mr7azgm9psws          3 SELECT COUNT(*) FROM DUAL
+      1        288 gfdzmzbmgf0y9         47 DECLARE job BINARY_INTEGER := :job;  next_date TIMESTAMP WITH TIME ZONE := :mydate;  broken BOOLEAN := FALSE;  job_name
+                                            VARCHAR2(128) := :job_name;  job_subname VARCHAR2(128) := :job_subname;  job_owner VARCHAR2(128) := :job_owner;  job_sta
+                                            rt TIMESTAMP WITH TIME ZONE := :job_start;  job_scheduled_start TIMESTAMP WITH TIME ZONE := :job_scheduled_start;  windo
+                                            w_start TIMESTAMP WITH TIME ZONE := :window_start;  window_end TIMESTAMP WITH TIME ZONE := :window_end;  chain_id VARCHA
+                                            R2(14) :=  :chainid;  credential_owner VARCHAR2(128) := :credown;  credential_name  VARCHAR2(128) := :crednam;  destinat
+                                            ion_owner VARCHAR2(128) := :destown;  destination_name VARCHAR2(128) := :destnam;  job_dest_id varchar2(14) := :jdestid;
+                                              log_id number := :log_id;  BEGIN  BEGIN app_demo.sp_h1_acct_hidden(465, 38); END;  :mydate := next_date; IF broken THE
+                                            N :b := 1; ELSE :b := 0; END IF; END;
+
+      1         47 b9c6ffh8tc71f         47 BEGIN dbms_output.enable(NULL); END;
+      1         47 ac9q4b73zm2vk          6 UPDATE APP_DEMO.ACCOUNTS SET BALANCE=BALANCE+5 WHERE ACCT_ID=465
+
+Elapsed: 00:00:00.05
+[7] WAIT CHAINS
+
+  CHAIN_ID CYC      INSTANCE        SID OSID               BI         BS NUM_WAITERS IN_WAIT_SECS WAIT_EVENT_TEXT
+---------- ------ ---------- ---------- ---------- ---------- ---------- ----------- ------------ ------------------------------
+         1 FALSE           1         47 14275               1        288           0           20 enq: TX - row lock contention
+         1 FALSE           1        288 14306                                      1           22 PL/SQL lock timer
+
+Elapsed: 00:00:00.00
+=== DIAG_COMPLETE ===

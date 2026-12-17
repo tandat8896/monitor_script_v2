@@ -1,0 +1,169 @@
+
+SYSTIMESTAMP                                                                INSTANCE_NAME    HOST_NAME                                                        IS_
+--------------------------------------------------------------------------- ---------------- ---------------------------------------------------------------- ---
+16-DEC-26 07.18.12.995868 PM +07:00                                         NCDB182          rac18n2.rac18.local                                              NO
+
+Elapsed: 00:00:00.03
+[1] SESSIONS
+
+INST_ID        SID    SERIAL#         BI         BS        FBI        FBS USERNAME       STATUS   LAST_CALL_ET LOGON_T        SQL_STAR OSUSER     PROCESS    MACHINE            PROGRAM                MODULE               ACTION           CLIENT_IDENTIFIE       WSEC EVENT                          SQL_ID        PREV_SQL_ID          RWO
+------- ---------- ---------- ---------- ---------- ---------- ---------- -------------- -------- ------------ -------------- -------- ---------- ---------- ------------------ ---------------------- -------------------- ---------------- ---------------- ---------- ------------------------------ ------------- ------------- ----------
+LOCKED_OBJ                       LOCKED_ROWID
+-------------------------------- ------------------
+      1         53      13395                                             APP_DEMO       ACTIVE             24 12-16 19:17:38 19:17:37 oracle     24490      rac18n1.rac18.loca sqlplus@rac18n1.rac18. CATOS_ORDER_API      PAY_ACCOUNT      CUST_81                  24 PL/SQL lock timer              126n2wnwgk8tb 0mr7azgm9psws      73964
+
+
+      1        288      20665          2        283          2        283 APP_DEMO       ACTIVE             22 12-16 19:17:40 19:17:39 oracle     24563      rac18n1.rac18.loca sqlplus@rac18n1.rac18. CATOS_INV_JOB        UPD_281          REQ_281                  22 enq: TX - row lock contention  9zvqstxqunjpu 3a16m8gwqrz8y      73966
+APP_DEMO.ORDERS                  AAASEUAAHAAAACTAEY
+
+      2        277       6653          1         53          1         53 APP_DEMO       ACTIVE             22 12-16 19:17:50 19:17:50 oracle     24591      rac18n1.rac18.loca sqlplus@rac18n1.rac18. CATOS_PAY_WEB        DEBIT_81         REQ_81                   22 enq: TX - row lock contention  f3yjafaaq16f3 4tvc2vhu69b38      73964
+APP_DEMO.ACCOUNTS                AAASESAAHAAAACDABQ
+
+      2        283      58796                                             APP_DEMO       ACTIVE             24 12-16 19:17:48 19:17:48 oracle     24484      rac18n1.rac18.loca sqlplus@rac18n1.rac18. CATOS_BILL_API       SETTLE_ORDER     ORD_281                  24 PL/SQL lock timer              f3qjwx4cczmzj 0mr7azgm9psws      73966
+
+
+
+Elapsed: 00:00:00.82
+[2] LOCKS
+
+INST_ID        SID      BLOCK TY        ID1        ID2      LMODE    REQUEST      CTIME
+------- ---------- ---------- -- ---------- ---------- ---------- ---------- ----------
+      2        283          2 TX     851968         46          6          0         25
+      2        277          0 TX     262147        735          0          6         23
+      1         53          2 TX     262147        735          6          0         25
+      1        288          0 TX     851968         46          0          6         23
+
+Elapsed: 00:00:00.21
+[3] LOCKED OBJECTS
+
+INST_ID        SID ORACLE_USERNAM LOCKED_MODE  OBJECT_ID LOCKED_OBJ
+------- ---------- -------------- ----------- ---------- --------------------------------
+      1         53 APP_DEMO                 3      73964 APP_DEMO.ACCOUNTS
+      1        288 APP_DEMO                 3      73966 APP_DEMO.ORDERS
+      2        277 APP_DEMO                 3      73964 APP_DEMO.ACCOUNTS
+      2        283 APP_DEMO                 3      73966 APP_DEMO.ORDERS
+
+Elapsed: 00:00:00.07
+[4] TRANSACTIONS (LOCK + LONG_TX >= 2 MIN)
+
+INST_ID        SID USERNAME       STATUS   LAST_CALL_ET     TX_MIN START_TIME            USED_UBLK  USED_UREC TX_FLAG  MACHINE            MODULE               SQL_ID        PREV_SQL_ID
+------- ---------- -------------- -------- ------------ ---------- -------------------- ---------- ---------- -------- ------------------ -------------------- ------------- -------------
+      1         53 APP_DEMO       ACTIVE             26         .6 12/16/26 19:17:37             1          1 LOCK     rac18n1.rac18.loca CATOS_ORDER_API      126n2wnwgk8tb 0mr7azgm9psws
+      2        283 APP_DEMO       ACTIVE             25         .4 12/16/26 19:17:48             1          1 LOCK     rac18n1.rac18.loca CATOS_BILL_API       f3qjwx4cczmzj 0mr7azgm9psws
+
+Elapsed: 00:00:00.09
+[5] BLOCKER OPEN CURSORS (TOP 30 PER BLOCKER, PER-BLOCKER OBJECT-MATCH + DML + RECENCY)
+
+INST_ID        SID SQL_ID        CURSOR_TYPE              CMD_TYPE OBJ LAST_ACTIVE    SQL_TEXT
+------- ---------- ------------- ---------------------- ---------- --- -------------- ------------------------------------------------------------------------------------------------------------------------
+      1         53 4b9dktbmcvg1p PL/SQL CURSOR CACHED            6 Y   12-16 19:17:37 UPDATE /*+ NO_PARALLEL */ APP_DEMO.ACCOUNTS SET BALANCE = BALANCE + 1 WHERE ACCT_ID = :B1
+      1         53 126n2wnwgk8tb OPEN                           47 N   12-16 19:17:37 BEGIN app_demo.sp_h1_acct_hidden(81, 38); END;
+      1         53 5qgz1p0cut7mx SESSION CURSOR CACHED          47 N   12-16 19:17:37 BEGIN DBMS_OUTPUT.DISABLE; END;
+      1         53 g4y6nw3tts7cc SESSION CURSOR CACHED          47 N   12-16 19:17:37 BEGIN DBMS_APPLICATION_INFO.SET_MODULE(:1,NULL); END;
+      1         53 0k8522rmdzg4k SESSION CURSOR CACHED           3 N   12-16 19:17:37 select privilege# from sysauth$ where (grantee#=:1 or grantee#=1) and privilege#>0
+      1         53 0mr7azgm9psws PL/SQL CURSOR CACHED            3 N   12-16 19:17:37 SELECT COUNT(*) FROM DUAL
+      1         53 2s9mmb6g8kbqb SESSION CURSOR CACHED           3 N   12-16 19:17:37 SELECT DECODE('A','A','1','2') FROM SYS.DUAL
+      1         53 5x2x7y2umr3y7 SESSION CURSOR CACHED           3 N   12-16 19:17:37 select decode(upper(failover_method), NULL, 0 , 'BASIC', 1, 'PRECONNECT', 2 , 'PREPARSE', 4 , 0), decode(upper(failover_
+                                                                                      type), NULL, 1,  'NONE', 1, 'SESSION', 2, 'SELECT',  4, 'TRANSACTION',  8, 'AUTO' , 8,  1 ), failover_retries, failover_
+                                                                                      delay, flags, nvl(replay_initiation_timeout, 900), decode(upper(session_state_consistency), 'STATIC', 16, 0), failover_r
+                                                                                      estore from sys.service$ where name = :1
+
+      1         53 6u5zqzz2nm55c SESSION CURSOR CACHED           3 N   12-16 19:17:37 SELECT DECODE(USER, 'XS$NULL',  XS_SYS_CONTEXT('XS$SESSION','USERNAME'), USER) FROM SYS.DUAL
+      1         53 7hys3h7ysgf9m SESSION CURSOR CACHED           3 N   12-16 19:17:37 SELECT ATTRIBUTE,SCOPE,NUMERIC_VALUE,CHAR_VALUE,DATE_VALUE FROM SYSTEM.PRODUCT_PRIVS WHERE (UPPER('SQL*Plus') LIKE UPPER
+                                                                                      (PRODUCT)) AND (USER LIKE USERID)
+
+      1         53 865qwpcdyggkk SESSION CURSOR CACHED           3 N   12-16 19:17:37 select spare6 from user$ where user#=:1
+      1         53 9s5cdq3h4nfbj SESSION CURSOR CACHED           3 N   12-16 19:17:37 select dummy from dual where  user = 'SYS' or user = 'SYSTEM'
+      1         53 cw6vxf0kbz3v1 SESSION CURSOR CACHED           3 N   12-16 19:17:37 SELECT CHAR_VALUE FROM SYSTEM.PRODUCT_PRIVS WHERE   (UPPER('SQL*Plus') LIKE UPPER(PRODUCT)) AND   ((USER LIKE USERID) OR
+                                                                                       (USERID = 'PUBLIC')) AND   (UPPER(ATTRIBUTE) = 'ROLES')
+
+      1         53 f0h5rpzmhju11 SESSION CURSOR CACHED           3 N   12-16 19:17:37 select SYS_CONTEXT('USERENV', 'SERVER_HOST'), SYS_CONTEXT('USERENV', 'DB_UNIQUE_NAME'), SYS_CONTEXT('USERENV', 'INSTANCE
+                                                                                      _NAME'), SYS_CONTEXT('USERENV', 'INSTANCE'), STARTUP_TIME, SYS_CONTEXT('USERENV', 'DB_DOMAIN'), SYS_CONTEXT('USERENV', '
+                                                                                      SERVICE_NAME')  from v$instance
+
+      2        283 9fx01v12skmj6 PL/SQL CURSOR CACHED            6 Y   12-16 19:17:48 UPDATE /*+ NO_PARALLEL */ APP_DEMO.ORDERS SET AMOUNT = AMOUNT + 10 WHERE ORDER_ID = :B1
+      2        283 5qgz1p0cut7mx SESSION CURSOR CACHED          47 N   12-16 19:17:48 BEGIN DBMS_OUTPUT.DISABLE; END;
+      2        283 f3qjwx4cczmzj OPEN                           47 N   12-16 19:17:48 BEGIN app_demo.sp_h1_ord_hidden(281, 38); END;
+      2        283 g4y6nw3tts7cc SESSION CURSOR CACHED          47 N   12-16 19:17:48 BEGIN DBMS_APPLICATION_INFO.SET_MODULE(:1,NULL); END;
+      2        283 03guhbfpak0w7 SESSION CURSOR CACHED           3 N   12-16 19:17:48 select /*+ index(idl_ub1$ i_idl_ub11) */ piece#,length,piece from idl_ub1$ where obj#=:1 and part=:2 and version=:3 orde
+                                                                                      r by piece#
+
+      2        283 0k8522rmdzg4k SESSION CURSOR CACHED           3 N   12-16 19:17:48 select privilege# from sysauth$ where (grantee#=:1 or grantee#=1) and privilege#>0
+      2        283 0mr7azgm9psws PL/SQL CURSOR CACHED            3 N   12-16 19:17:48 SELECT COUNT(*) FROM DUAL
+      2        283 2s9mmb6g8kbqb SESSION CURSOR CACHED           3 N   12-16 19:17:48 SELECT DECODE('A','A','1','2') FROM SYS.DUAL
+      2        283 3un99a0zwp4vd SESSION CURSOR CACHED           3 N   12-16 19:17:48 select owner#,name,namespace,remoteowner,linkname,p_timestamp,p_obj#, nvl(property,0),subname,type#,flags,d_attrs from d
+                                                                                      ependency$ d, obj$ o where d_obj#=:1 and p_obj#=obj#(+) order by order#
+
+      2        283 5x2x7y2umr3y7 SESSION CURSOR CACHED           3 N   12-16 19:17:48 select decode(upper(failover_method), NULL, 0 , 'BASIC', 1, 'PRECONNECT', 2 , 'PREPARSE', 4 , 0), decode(upper(failover_
+                                                                                      type), NULL, 1,  'NONE', 1, 'SESSION', 2, 'SELECT',  4, 'TRANSACTION',  8, 'AUTO' , 8,  1 ), failover_retries, failover_
+                                                                                      delay, flags, nvl(replay_initiation_timeout, 900), decode(upper(session_state_consistency), 'STATIC', 16, 0), failover_r
+                                                                                      estore from sys.service$ where name = :1
+
+      2        283 622ufbrgvxdc7 SESSION CURSOR CACHED           3 N   12-16 19:17:48 select decode(u.type#, 2, u.ext_username, u.name), o.name,        t.update$, t.insert$, t.delete$, t.enabled,        dec
+                                                                                      ode(bitand(t.property, 8192),8192, 1, 0),        decode(bitand(t.property, 65536), 65536, 1, 0),       decode(bitand(t.p
+                                                                                      roperty, 131072), 131072, 1, 0),       (select o.name from obj$ o          where o.obj# = u.spare2 and o.type# =57),
+                                                                                          decode(bitand(t.property, 524288), 524288, 1, 0)  from sys.obj$ o, sys.user$ u, sys.trigger$ t, sys.obj$ bo where t.
+                                                                                      baseobject=bo.obj# and bo.name = :1 and bo.spare3 = :2  and bo.namespace = 1  and t.obj#=o.obj# and o.owner#=u.user#  an
+                                                                                      d o.type# = 12 and bitand(property,16)=0 and bitand(property,8)=0  order by o.obj#
+
+      2        283 6u5zqzz2nm55c SESSION CURSOR CACHED           3 N   12-16 19:17:48 SELECT DECODE(USER, 'XS$NULL',  XS_SYS_CONTEXT('XS$SESSION','USERNAME'), USER) FROM SYS.DUAL
+      2        283 7hys3h7ysgf9m SESSION CURSOR CACHED           3 N   12-16 19:17:48 SELECT ATTRIBUTE,SCOPE,NUMERIC_VALUE,CHAR_VALUE,DATE_VALUE FROM SYSTEM.PRODUCT_PRIVS WHERE (UPPER('SQL*Plus') LIKE UPPER
+                                                                                      (PRODUCT)) AND (USER LIKE USERID)
+
+      2        283 865qwpcdyggkk SESSION CURSOR CACHED           3 N   12-16 19:17:48 select spare6 from user$ where user#=:1
+      2        283 8swypbbr0m372 SESSION CURSOR CACHED           3 N   12-16 19:17:48 select order#,columns,types from access$ where d_obj#=:1
+      2        283 9s5cdq3h4nfbj SESSION CURSOR CACHED           3 N   12-16 19:17:48 select dummy from dual where  user = 'SYS' or user = 'SYSTEM'
+      2        283 9tt2m0mpc2qqp SESSION CURSOR CACHED           3 N   12-16 19:17:48 select /*+ index(idl_char$ i_idl_char1) */ piece#,length,piece from idl_char$ where obj#=:1 and part=:2 and version=:3 o
+                                                                                      rder by piece#
+
+      2        283 a3jpjzh7mtwwp SESSION CURSOR CACHED           3 N   12-16 19:17:48 select /*+ index(idl_ub2$ i_idl_ub21) */ piece#,length,piece from idl_ub2$ where obj#=:1 and part=:2 and version=:3 orde
+                                                                                      r by piece#
+
+      2        283 b1wc53ddd6h3p SESSION CURSOR CACHED           3 N   12-16 19:17:48 select audit$,options from procedure$ where obj#=:1
+      2        283 cw6vxf0kbz3v1 SESSION CURSOR CACHED           3 N   12-16 19:17:48 SELECT CHAR_VALUE FROM SYSTEM.PRODUCT_PRIVS WHERE   (UPPER('SQL*Plus') LIKE UPPER(PRODUCT)) AND   ((USER LIKE USERID) OR
+                                                                                       (USERID = 'PUBLIC')) AND   (UPPER(ATTRIBUTE) = 'ROLES')
+
+      2        283 f0h5rpzmhju11 SESSION CURSOR CACHED           3 N   12-16 19:17:48 select SYS_CONTEXT('USERENV', 'SERVER_HOST'), SYS_CONTEXT('USERENV', 'DB_UNIQUE_NAME'), SYS_CONTEXT('USERENV', 'INSTANCE
+                                                                                      _NAME'), SYS_CONTEXT('USERENV', 'INSTANCE'), STARTUP_TIME, SYS_CONTEXT('USERENV', 'DB_DOMAIN'), SYS_CONTEXT('USERENV', '
+                                                                                      SERVICE_NAME')  from v$instance
+
+      2        283 fh5ufah919kun SESSION CURSOR CACHED           3 N   12-16 19:17:48 select /*+ index(idl_sb4$ i_idl_sb41) */ piece#,length,piece from idl_sb4$ where obj#=:1 and part=:2 and version=:3 orde
+                                                                                      r by piece#
+
+      2        283 gngtvs38t0060 SESSION CURSOR CACHED           3 N   12-16 19:17:48 SELECT /*+ CONNECT_BY_FILTERING */ s.privilege# FROM sys.sysauth$ s        CONNECT BY s.grantee# = PRIOR s.privilege#
+                                                                                                                    AND (s.privilege# > 0 OR s.privilege# = -352)                              START WITH (s.p
+                                                                                      rivilege# > 0 OR s.privilege# = -352) AND s.grantee# IN     (SELECT c1.privilege# FROM sys.codeauth$ c1 WHERE c1.obj# =
+                                                                                      :1)            UNION                                                                      SELECT c2.privilege# FROM sys.
+                                                                                      codeauth$ c2 WHERE c2.obj# = :2              ORDER BY 1 ASC
+
+
+37 rows selected.
+
+Elapsed: 00:00:00.57
+[6] SQL TEXT (WAITERS + BLOCKERS + LONG_TX)
+
+INST_ID        SID SQL_ID          CMD_TYPE SQL_TEXT
+------- ---------- ------------- ---------- ------------------------------------------------------------------------------------------------------------------------
+      2        283 0mr7azgm9psws          3 SELECT COUNT(*) FROM DUAL
+      1         53 126n2wnwgk8tb         47 BEGIN app_demo.sp_h1_acct_hidden(81, 38); END;
+      2        277 4tvc2vhu69b38         47 BEGIN DBMS_SESSION.SET_IDENTIFIER('REQ_81'); END;
+      2        277 f3yjafaaq16f3          6 UPDATE app_demo.accounts SET balance = balance + 2 WHERE acct_id = 81
+      1        288 9zvqstxqunjpu          6 UPDATE app_demo.orders SET amount = amount + 5 WHERE order_id = 281
+      2        283 f3qjwx4cczmzj         47 BEGIN app_demo.sp_h1_ord_hidden(281, 38); END;
+      1         53 0mr7azgm9psws          3 SELECT COUNT(*) FROM DUAL
+      1        288 3a16m8gwqrz8y         47 BEGIN DBMS_SESSION.SET_IDENTIFIER('REQ_281'); END;
+
+8 rows selected.
+
+Elapsed: 00:00:00.06
+[7] WAIT CHAINS
+
+  CHAIN_ID CYC      INSTANCE        SID OSID               BI         BS NUM_WAITERS IN_WAIT_SECS WAIT_EVENT_TEXT
+---------- ------ ---------- ---------- ---------- ---------- ---------- ----------- ------------ ------------------------------
+         1 FALSE           2        277 24391               1         53           0           13 enq: TX - row lock contention
+         1 FALSE           1         53 24495                                      1           15 PL/SQL lock timer
+         2 FALSE           1        288 24565               2        283           0           13 enq: TX - row lock contention
+         2 FALSE           2        283 24384                                      1           15 PL/SQL lock timer
+
+Elapsed: 00:00:00.01
+=== DIAG_COMPLETE ===

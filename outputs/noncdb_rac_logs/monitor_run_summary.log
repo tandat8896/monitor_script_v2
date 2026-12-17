@@ -1,0 +1,6 @@
+Wed Dec 16 19:18:04 +07 2026 OK reason=LOCK lock=2 longtx=0 file=/home/oracle/monitor_script/logs/lock_20261216_191802.log
+Wed Dec 16 19:20:49 +07 2026 OK reason=LONG_TX lock=0 longtx=1 file=/home/oracle/monitor_script/logs/lock_20261216_192046.log
+Wed Dec 16 19:23:49 +07 2026 OK reason=LOCK lock=2 longtx=0 file=/home/oracle/monitor_script/logs/lock_20261216_192346.log
+Wed Dec 16 19:24:49 +07 2026 OK reason=LOCK lock=1 longtx=0 file=/home/oracle/monitor_script/logs/lock_20261216_192446.log
+Wed Dec 16 19:25:34 +07 2026 OK reason=LOCK lock=5 longtx=0 file=/home/oracle/monitor_script/logs/lock_20261216_192531.log
+Wed Dec 16 19:25:50 +07 2026 OK reason=LOCK lock=5 longtx=0 file=/home/oracle/monitor_script/logs/lock_20261216_192549.log

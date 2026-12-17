@@ -1,0 +1,74 @@
+
+SYSTIMESTAMP                                                                INSTANCE_NAME    HOST_NAME                                                        IS_
+--------------------------------------------------------------------------- ---------------- ---------------------------------------------------------------- ---
+16-DEC-26 07.26.00.094158 PM +07:00                                         NCDB182          rac18n2.rac18.local                                              NO
+
+Elapsed: 00:00:00.01
+[1] SESSIONS
+
+INST_ID        SID    SERIAL#         BI         BS        FBI        FBS USERNAME       STATUS   LAST_CALL_ET LOGON_T        SQL_STAR OSUSER     PROCESS    MACHINE            PROGRAM                MODULE               ACTION           CLIENT_IDENTIFIE       WSEC EVENT                          SQL_ID        PREV_SQL_ID          RWO
+------- ---------- ---------- ---------- ---------- ---------- ---------- -------------- -------- ------------ -------------- -------- ---------- ---------- ------------------ ---------------------- -------------------- ---------------- ---------------- ---------- ------------------------------ ------------- ------------- ----------
+LOCKED_OBJ                       LOCKED_ROWID
+-------------------------------- ------------------
+      1         49      42602                                             APP_DEMO       ACTIVE             40 12-16 19:25:09 19:25:09 oracle     17404      rac18n1.rac18.loca sqlplus@rac18n1.rac18. CATOS_STORM_API      ROOT                                      40 PL/SQL lock timer              c34gfc7q3sghw d0z6ug1wjpz2x         -1
+
+
+      1        291       2015          2        277          1         49 APP_DEMO       ACTIVE             35 12-16 19:25:14 19:25:13 oracle     17695      rac18n1.rac18.loca sqlplus@rac18n1.rac18. STORM_W1             UPD_172                                   35 enq: TX - row lock contention  9qhp30thgjccd a165sz4q18h6t      73964
+APP_DEMO.ACCOUNTS                AAASESAAHAAAACDACr
+
+      1        292      56358          2        277          1         49 APP_DEMO       ACTIVE             35 12-16 19:25:14 19:25:13 oracle     17730      rac18n1.rac18.loca sqlplus@rac18n1.rac18. STORM_W3             UPD_172                                   35 enq: TX - row lock contention  1kdpu2s61cd5r 7a7dua2xramba      73964
+APP_DEMO.ACCOUNTS                AAASESAAHAAAACDACr
+
+      2        277      41117          1         49          1         49 APP_DEMO       ACTIVE             37 12-16 19:25:22 19:25:24 oracle     17442      rac18n1.rac18.loca sqlplus@rac18n1.rac18. CATOS_STORM_API      MID                                       35 enq: TX - row lock contention  d0z6ug1wjpz2x d0z6ug1wjpz2x      73964
+APP_DEMO.ACCOUNTS                AAASESAAHAAAACDACq
+
+      2        286       8119          2        277          1         49 APP_DEMO       ACTIVE             35 12-16 19:25:24 19:25:24 oracle     17714      rac18n1.rac18.loca sqlplus@rac18n1.rac18. STORM_W4             UPD_172                                   35 enq: TX - row lock contention  2ya4tjszt7g56 b1s3yx6hc34az      73964
+APP_DEMO.ACCOUNTS                AAASESAAHAAAACDACr
+
+      2        290      15647          2        277          1         49 APP_DEMO       ACTIVE             35 12-16 19:25:25 19:25:24 oracle     17736      rac18n1.rac18.loca sqlplus@rac18n1.rac18. STORM_W2             UPD_172                                   35 enq: TX - row lock contention  44q7qn71x5pq0 651svu5vbc25n      73964
+APP_DEMO.ACCOUNTS                AAASESAAHAAAACDACr
+
+
+6 rows selected.
+
+Elapsed: 00:00:00.73
+[2] LOCKS
+
+no rows selected
+
+Elapsed: 00:00:00.14
+[3] LOCKED OBJECTS
+
+no rows selected
+
+Elapsed: 00:00:00.01
+[4] TRANSACTIONS (LOCK + LONG_TX >= 2 MIN)
+
+no rows selected
+
+Elapsed: 00:00:00.00
+[5] BLOCKER OPEN CURSORS (TOP 30 PER BLOCKER, PER-BLOCKER OBJECT-MATCH + DML + RECENCY)
+
+no rows selected
+
+Elapsed: 00:00:00.20
+[6] SQL TEXT (WAITERS + BLOCKERS + LONG_TX)
+
+no rows selected
+
+Elapsed: 00:00:00.02
+[7] WAIT CHAINS
+
+  CHAIN_ID CYC      INSTANCE        SID OSID               BI         BS NUM_WAITERS IN_WAIT_SECS WAIT_EVENT_TEXT
+---------- ------ ---------- ---------- ---------- ---------- ---------- ----------- ------------ ------------------------------
+         1 FALSE           2        286 28604               2        277           0           28 enq: TX - row lock contention
+         1 FALSE           2        277 28586               1         49           4           28 enq: TX - row lock contention
+         1 FALSE           1         49 17406                                      5           32 PL/SQL lock timer
+         2 FALSE           2        290 28608               2        277           0           28 enq: TX - row lock contention
+         3 FALSE           1        291 17719               2        277           0           28 enq: TX - row lock contention
+         4 FALSE           1        292 17738               2        277           0           28 enq: TX - row lock contention
+
+6 rows selected.
+
+Elapsed: 00:00:00.00
+=== DIAG_COMPLETE ===

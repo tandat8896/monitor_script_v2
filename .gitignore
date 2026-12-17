@@ -1,0 +1,9 @@
+# Never commit Oracle Wallet credentials or runtime diagnostic logs
+wallet/
+logs/
+*.sso
+*.p12
+*.lck
+*.log
+!outputs/**/*.log
+*.err
